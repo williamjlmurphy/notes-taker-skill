@@ -1,0 +1,7 @@
+{
+  "name": "notes-taker",
+  "version": "0.1.0",
+  "description": "Watch any video or read any document, then write condensed study notes in a short, hand-written style.",
+  "license": "MIT",
+  "keywords": ["notes", "study", "video", "summarize", "yt-dlp", "ffmpeg", "transcription"]
+}
