@@ -33,7 +33,7 @@ Anything else the user types is a focus instruction ("focus on causes of WWI", "
 As the very first action after `/notes-taker` is invoked, call AskUserQuestion with these two questions in one call. Skip a question only if its answer is already given by a flag in the user's message (e.g. `--cornell` answers Q1).
 
 **Q1 - header "Note style", single-select: "What style of notes do you want?"**
-1. `Classic (Recommended)` - your handwritten style: title + date range, underlined headings, terse fragments, "Term - definition", arrows, ~1 page.
+1. `Classic (Recommended)` - condensed study notes in the spirit of your handwritten pages: clear headings, terse fragments, key terms defined, ~1 page. Adapts to the content rather than copying a template.
 2. `Short` - about half a page, only the 8-12 most important points (`--short`).
 3. `Detailed` - up to ~2 pages with sub-points and examples (`--detailed`).
 4. `Cornell` - cue column | notes, plus a 2-3 sentence summary (`--cornell`). ("Other" lets the user type e.g. outline.)
@@ -90,47 +90,38 @@ If the evidence is thin (no captions, failed transcription, no speech), say exac
 
 ## 3. Write the notes - the house style
 
-This style is distilled from the user's own handwritten notes. Match it closely.
+This style is inspired by the user's handwritten notes, but it is a guide to density and clarity, **not a template to copy**. Do whatever is most important and efficient for this particular source. Vary the structure to fit the content.
 
 **Compression is the goal.** Roughly one page (~20-30 lines) per 10-20 minutes of source. Keep only what is important and testable; cut anecdotes, filler, sponsor reads, repetition, and anything the speaker says three times. Simple words a student can re-read at a glance.
 
 **Layout**
-- **Title line:** `# Topic  (date range or context)` - e.g. `# East Asia  1200-1450`. Use the era/year range, chapter, or speaker/series when relevant.
+- **Title line:** `# Topic`. Add a date range or context in parentheses **only if the source itself states one**; never infer or invent dates.
 - **Section headings** are short noun phrases, the main concept names: `## Feudal System`, `## Neo-Confucianism`. 3-6 sections per page.
 - Under each heading: terse **fragment lines**, not sentences. Drop articles and filler verbs ("Centralized bureaucracy led by an emperor", "Self-sufficient, so no need for trade").
 - **Term - definition** pattern for key vocabulary: `Meritocracy: Gov. jobs go to most qualified`, `Encomienda - King granted land to Conquistador; slaves worked the land`. Bold the term.
 - **Indent** sub-points one level under the line they explain. Max 2 levels deep.
-- **Numbers and dates are sacred:** keep every important date, range, count, ratio, and name exactly (`only 1/133 passed; until 1912`, `Sui Dynasty (581-617)`, `1/7 of population sent per year`).
-- **Symbols as shorthand:** `->` cause/result, `<->` mutual relationship, `therefore` as `∴`, `+` for combining, `vs` for contrast, abbreviations like `gov.` where unambiguous.
-- Group lists inline when short: `Ruler <-> Ruled | Parent <- Children | Husband <- Wife`.
-- **Diagrams:** when the source shows a hierarchy, cycle, flow, or comparison, redraw it as a small ASCII/text diagram (pyramid, arrows, table) instead of describing it. Keep labels on arrows (`land ↓`, `protection ↓`, `food + service ↑`). If something in the diagram is unclear in the source, put `?` as the user's notes do rather than guessing.
+- **Numbers, names and dates:** when the source gives an important one, keep it exactly. Do not add dates, years, or figures the source does not state, and do not force them into notes for content that has none.
+- **Symbols are optional.** Use an arrow (`->`) or similar only where it genuinely makes a cause/result or relationship quicker to read; otherwise use plain words. Never sprinkle symbols for style. Plain fragments are the default.
+- Short parallel items can share a line when that reads faster; otherwise one per line.
+- **Diagrams only when they beat words.** Add one only if the source shows (or clearly depends on) a structure that is faster to grasp visually, and pick the form that fits: small table for comparisons, numbered steps for processes, indented tree for hierarchies, simple flow line for cause chains. Most notes need none. Do not default to any one shape (e.g. a pyramid). If part of a source diagram is unclear, mark it `?` rather than guessing.
 - Do not add a preamble, intro paragraph, or closing summary unless `--cornell` is set. Output the notes themselves.
 
-**Example of the target density** (from the user's pages):
+**Example of the target density** (illustrative only; structure, symbols and diagrams should vary with the source):
 
 ```
-# Europe  1200-1450
+# Feudalism
 
-## Three Major Beliefs
-Christians - Roman Catholicism & East Orthodox
-Muslims - Spain
-Jewish - Central Europe + Spain
-No forcing beliefs
-
-## Feudal System
-Decentralized - multiple rulers
-Land for service & labor
-
-        King
-     /   land   \
-    Nobles  (money, soldiers, protection ↑)
-     / land      \
-     ?   (protection ↓ / food + service ↑)
-  Peasants
+## How it worked
+Decentralized - many local rulers, no single government
+Land given in exchange for service and labor
 
 ## Manoralism
-Life revolved around the manor
-Self-sufficient ∴ no need for trade
+Life centered on the manor
+Self-sufficient, so little need for trade
+
+## Social Organization
+**Serfdom** - peasants bound to the land in exchange for protection
+Some free peasants, but they rarely left the manor
 ```
 
 **Flag behavior**

@@ -1,6 +1,6 @@
 # notes-taker
 
-`/notes-taker <url-or-path>` watches a video (any yt-dlp site, or a local video/audio file) or reads a document (PDF, PPTX, DOCX, text) and writes condensed study notes in a short, hand-written style: title + date range, underlined headings, terse fragments, "Term - definition" lines, arrows for cause and effect, and small diagrams.
+`/notes-taker <url-or-path>` watches a video (any yt-dlp site, or a local video/audio file) or reads a document (PDF, PPTX, DOCX, text) and writes condensed study notes in a short, hand-written style: clear headings, terse fragments, key terms defined, and a diagram or symbol only where it genuinely helps. Dates appear only when the source gives them.
 
 It first asks what style of notes you want (Classic / Short / Detailed / Cornell, plus extras like self-test questions), then does the work.
 
