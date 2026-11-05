@@ -1,6 +1,6 @@
 ---
 name: notes-taker
-description: Watch a video (any yt-dlp site URL or local video/audio file) or read a document (PDF, PPTX, DOCX, text), then write super-short study notes: headings plus a few words per line, never full sentences. Use for /notes-taker, "take notes on this video/lecture/slides", or "summarize this into notes".
+description: Watch a video (any yt-dlp site URL or local video/audio file) or read a document (PDF, PPTX, DOCX, text), then write short study notes: headings plus one short sentence per point (or keyword fragments in Short mode). Use for /notes-taker, "take notes on this video/lecture/slides", or "summarize this into notes".
 license: MIT
 allowed-tools: Bash, Read, Write, AskUserQuestion
 metadata:
@@ -17,8 +17,9 @@ Watch the source, then write notes in the user's own condensed style (below). Th
 
 | Flag | Effect |
 |---|---|
-| `--short` | 5-7 lines: only the most important points |
-| `--detailed` | Up to ~30 lines; one example or cause chain per section |
+| `--classic` | Default: one short sentence per point, 12-18 lines |
+| `--short` | Keyword fragments, no sentences, 5-10 lines |
+| `--detailed` | Up to ~30 short sentences; one example per section |
 | `--cornell` | Cornell layout: cue column (questions/keywords) \| notes, then a 2-3 sentence summary |
 | `--questions` | Append 5 self-test questions with short answers |
 | `--outline` | Strict nested outline (I., A., 1.) instead of free headings |
@@ -33,9 +34,9 @@ Anything else the user types is a focus instruction ("focus on causes of WWI", "
 As the very first action after `/notes-taker` is invoked, call AskUserQuestion with these two questions in one call. Skip a question only if its answer is already given by a flag in the user's message (e.g. `--cornell` answers Q1).
 
 **Q1 - header "Note style", single-select: "What style of notes do you want?"**
-1. `Classic (Recommended)` - very short and quick to write: 10-15 lines, 3-5 headings, a few words per line, never full sentences.
-2. `Short` - 5-7 lines, only the most important points (`--short`).
-3. `Detailed` - up to ~30 lines, one example or cause chain per section (`--detailed`).
+1. `Classic (Recommended)` - one short sentence per point, 12-18 lines, 3-5 headings.
+2. `Short` - keyword fragments only, no sentences, 5-10 lines (`--short`).
+3. `Detailed` - up to ~30 short sentences, one example per section (`--detailed`).
 4. `Cornell` - cue column | notes, plus a 2-3 sentence summary (`--cornell`). ("Other" lets the user type e.g. outline.)
 
 **Q2 - header "Extras", multi-select: "Anything extra?"**
@@ -92,53 +93,74 @@ If the evidence is thin (no captions, failed transcription, no speech), say exac
 
 This style is inspired by the user's handwritten notes, but it is a guide to density and clarity, **not a template to copy**. Do whatever is most important and efficient for this particular source. Vary the structure to fit the content.
 
-**Brevity is the whole point. Notes must be quick to write by hand and quick to reread.** Hard limits for Classic:
-- **NEVER write full sentences.** Notes are keyword fragments: a noun phrase or a few words. No subject-verb-object sentences, no "is/are/was/were", no commas chaining clauses, no periods.
-- **Total: 10-15 lines** for a 10-20 minute source. Never more than 15. Scale down for shorter sources.
-- **3-5 headings**, each with **2-4 lines** under it.
-- **Every line is 2-6 words.** Hard max 6. If longer, cut it down to the keywords. No run-ons, no semicolon chains.
-- **Every definition is 2-5 words**: the core idea only, as a fragment (`Meritocracy - best qualified get jobs`). One definition per term; no examples or history inside it.
-- Include a term only if a student would be tested on it. When unsure, leave it out.
-- Skip: examples, anecdotes, background, sponsor reads, repetition, minor names, anything the speaker says more than once, and anything that merely elaborates a point already noted.
+**Brevity is the whole point. Notes must be quick to write by hand and quick to reread.** The chosen style sets how each point is written:
+
+| Style | Each point is | Max words | Total lines |
+|---|---|---|---|
+| **Classic** (default) | **ONE short sentence. Never more than one.** | 12 | 12-18 |
+| **Short** | Keyword fragment, never a sentence | 6 | 5-10 |
+| **Detailed** | One short sentence | 15 | up to 30 |
+
+**Rules for all styles**
+- **One point per line.** Never two sentences on a line, never a semicolon or "and also" chain, never a paragraph.
+- **3-5 headings** (1-3 words each), **2-4 lines** under each. Detailed may use up to 6 headings.
+- **Definitions are one short phrase or sentence**, core idea only: `**Meritocracy** - Jobs go to the most qualified.` (Short: `**Meritocracy** - best qualified hired`). No examples or history inside a definition.
+- Include a term or fact only if a student would be tested on it. When unsure, leave it out.
+- Skip: examples, anecdotes, background, sponsor reads, repetition, minor names, anything the speaker says more than once, and anything that merely elaborates a point already noted (Detailed may keep one example per section).
 - Plain, simple words a student can write fast. Prefer short forms ("gov.", "w/") where obvious.
-- Before output, do a cut pass: delete the weakest third of lines, then check each remaining line against the 6-word and 5-word limits and rewrite anything that reads like a sentence into keywords.
+- Before output, do a cut pass: delete the weakest third of lines, then check every remaining line against the word limit for the chosen style and shorten anything over it.
 
 **Layout**
 - **Title line:** `# Topic`. Add a date range or context in parentheses **only if the source itself states one**; never infer or invent dates.
-- **Section headings** are 1-3 words, the main concept names: `## Feudal System`. 3-5 per page.
-- Under each heading: **keyword fragments**, never sentences. Drop articles, verbs and filler. Write `Decentralized, many rulers` not "Power was decentralized among many rulers"; write `Self-sufficient, little trade` not "The manors were self-sufficient so there was little need for trade".
-- **Term - definition** pattern for key vocabulary, 2-5 words after the dash: `**Meritocracy** - best qualified hired`, `**Serfdom** - peasants tied to land`. Bold the term.
 - **Indent** a sub-point one level only when it is essential. Never deeper.
 - **Numbers, names and dates:** when the source gives an important one, keep it exactly. Do not add dates, years, or figures the source does not state, and do not force them into notes for content that has none.
-- **Symbols are optional.** Use an arrow (`->`) or similar only where it genuinely makes a cause/result or relationship quicker to read; otherwise use plain words. Never sprinkle symbols for style. Plain fragments are the default.
-- Short parallel items can share a line when that reads faster; otherwise one per line.
+- **Symbols are optional.** Use an arrow (`->`) or similar only where it genuinely makes a cause/result or relationship quicker to read; otherwise use plain words. Never sprinkle symbols for style.
 - **Diagrams only when they beat words, and keep them tiny (max ~5 short lines).** Add one only if the source shows (or clearly depends on) a structure that is faster to grasp visually, and pick the form that fits: small table for comparisons, numbered steps for processes, indented tree for hierarchies, simple flow line for cause chains. Most notes need none. Do not default to any one shape (e.g. a pyramid). If part of a source diagram is unclear, mark it `?` rather than guessing.
 - Do not add a preamble, intro paragraph, or closing summary unless `--cornell` is set. Output the notes themselves.
 
-**Example of the target density** (illustrative only; structure, symbols and diagrams should vary with the source):
+**Examples** (illustrative only; structure, symbols and diagrams should vary with the source)
+
+Classic - one short sentence per line:
 
 ```
 # Feudalism
 
 ## Structure
-Decentralized, many rulers
-Land for service + labor
+Power was split among many local rulers.
+Land was given in exchange for service.
 
 ## Manors
-Center of life
+Life centered on the manor.
+Manors were self-sufficient, so trade was rare.
+
+## Peasants
+**Serfdom** - Peasants were tied to the land.
+They got protection in return.
+```
+
+Short - keyword fragments:
+
+```
+# Feudalism
+
+## Structure
+Many rulers, decentralized
+Land for service
+
+## Manors
 Self-sufficient, little trade
 
 ## Peasants
 **Serfdom** - tied to land
-Protection in exchange
 ```
 
 **Flag behavior**
-- `--short`: 5-7 lines total, headings optional.
-- `--detailed`: up to ~30 lines; may keep one example or cause chain per section. Lines stay short fragments (max ~8 words), still never full sentences.
-- `--cornell`: left cue column (keywords/questions) | right notes, then `Summary:` of 2-3 sentences.
+- Default (no style flag) and `--classic`: Classic row of the table.
+- `--short`: Short row. Headings optional.
+- `--detailed`: Detailed row; may keep one example or cause chain per section.
+- `--cornell`: left cue column (keywords/questions) | right notes, then `Summary:` of 2-3 sentences. Notes follow the Classic row.
 - `--questions`: after the notes, `## Self-Test` with 5 Q -> short A pairs drawn only from the notes.
-- `--outline`: I./A./1. numbering; still fragments, still terse.
+- `--outline`: I./A./1. numbering; same line rules as the chosen style.
 - Non-academic sources (tutorials, interviews, product talks): same style, but headings follow the content (Steps, Key Ideas, Tools, Gotchas); keep exact commands, settings, and numbers.
 
 **Accuracy rules**
