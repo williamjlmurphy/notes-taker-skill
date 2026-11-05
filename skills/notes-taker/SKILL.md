@@ -1,6 +1,6 @@
 ---
 name: notes-taker
-description: Watch a video (any yt-dlp site URL or local video/audio file) or read a document (PDF, PPTX, DOCX, text), then write short study notes: headings plus one short sentence per point (or keyword fragments in Short mode). Use for /notes-taker, "take notes on this video/lecture/slides", or "summarize this into notes".
+description: Watch a video (any yt-dlp site URL or local video/audio file) or read a document (PDF, PPTX, DOCX, text), then write short study notes: headings plus one short sentence per point (or super-condensed merged keywords in Short mode). Use for /notes-taker, "take notes on this video/lecture/slides", or "summarize this into notes".
 license: MIT
 allowed-tools: Bash, Read, Write, AskUserQuestion
 metadata:
@@ -18,7 +18,7 @@ Watch the source, then write notes in the user's own condensed style (below). Th
 | Flag | Effect |
 |---|---|
 | `--classic` | Default: one short sentence per point, 12-18 lines |
-| `--short` | Keyword fragments, no sentences, 5-10 lines |
+| `--short` | Super-condensed: keywords only, similar items merged, 4-8 lines |
 | `--detailed` | Up to ~30 short sentences; one example per section |
 | `--cornell` | Cornell layout: cue column (questions/keywords) \| notes, then a 2-3 sentence summary |
 | `--questions` | Append 5 self-test questions with short answers |
@@ -35,7 +35,7 @@ As the very first action after `/notes-taker` is invoked, call AskUserQuestion w
 
 **Q1 - header "Note style", single-select: "What style of notes do you want?"**
 1. `Classic (Recommended)` - one short sentence per point, 12-18 lines, 3-5 headings.
-2. `Short` - keyword fragments only, no sentences, 5-10 lines (`--short`).
+2. `Short` - super-condensed keywords, similar items merged onto shared lines, 4-8 lines (`--short`).
 3. `Detailed` - up to ~30 short sentences, one example per section (`--detailed`).
 4. `Cornell` - cue column | notes, plus a 2-3 sentence summary (`--cornell`). ("Other" lets the user type e.g. outline.)
 
@@ -98,17 +98,25 @@ This style is inspired by the user's handwritten notes, but it is a guide to den
 | Style | Each point is | Max words | Total lines |
 |---|---|---|---|
 | **Classic** (default) | **ONE short sentence. Never more than one.** | 12 | 12-18 |
-| **Short** | Keyword fragment, never a sentence | 6 | 5-10 |
+| **Short** | **Super-condensed**: keywords only, related items merged onto one line | ~12 (packed) | 4-8 |
 | **Detailed** | One short sentence | 15 | up to 30 |
 
 **Rules for all styles**
-- **One point per line.** Never two sentences on a line, never a semicolon or "and also" chain, never a paragraph.
+- **Classic and Detailed: one point per line.** Never two sentences on a line, never a semicolon or "and also" chain, never a paragraph. (Short mode is the exception, see below.)
 - **3-5 headings** (1-3 words each), **2-4 lines** under each. Detailed may use up to 6 headings.
 - **Definitions are one short phrase or sentence**, core idea only: `**Meritocracy** - Jobs go to the most qualified.` (Short: `**Meritocracy** - best qualified hired`). No examples or history inside a definition.
 - Include a term or fact only if a student would be tested on it. When unsure, leave it out.
 - Skip: examples, anecdotes, background, sponsor reads, repetition, minor names, anything the speaker says more than once, and anything that merely elaborates a point already noted (Detailed may keep one example per section).
 - Plain, simple words a student can write fast. Prefer short forms ("gov.", "w/") where obvious.
 - Before output, do a cut pass: delete the weakest third of lines, then check every remaining line against the word limit for the chosen style and shorten anything over it.
+
+**Short mode = maximum compression without losing key info**
+- **Merge everything similar.** Group related items (same category, same cause, same list, same comparison) onto ONE line, separated by commas, `/` or `+`: `Christians: Catholic + Orthodox / Muslims: Spain / Jews: central Europe, Spain`.
+- **Keywords only**: nouns, names, numbers, key terms. Drop all articles, verbs, filler and connecting words. Never a sentence.
+- **Keep every distinct key term, name, number and cause/effect.** Remove only repetition, elaboration, examples and anecdotes. Compress the wording, not the facts: if two items say the same thing, keep one.
+- **Definitions fold into the line**: `Serfdom (tied to land)`, `Meritocracy (best qualified hired)`.
+- Prefer 3-4 headings with one or two packed lines each; a heading may be dropped if one line covers the topic. Use `->` or `=` where it saves words.
+- A packed line may run to ~12 words; if it grows beyond ~15, split it into two lines by sub-topic.
 
 **Layout**
 - **Title line:** `# Topic`. Add a date range or context in parentheses **only if the source itself states one**; never infer or invent dates.
@@ -138,25 +146,18 @@ Manors were self-sufficient, so trade was rare.
 They got protection in return.
 ```
 
-Short - keyword fragments:
+Short - super-condensed, similar items merged:
 
 ```
 # Feudalism
-
-## Structure
-Many rulers, decentralized
-Land for service
-
-## Manors
-Self-sufficient, little trade
-
-## Peasants
-**Serfdom** - tied to land
+Decentralized: many rulers, land for service + labor
+Manors: self-sufficient, little trade
+Peasants: serfdom (tied to land), some free but stayed on manor, protection in return
 ```
 
 **Flag behavior**
 - Default (no style flag) and `--classic`: Classic row of the table.
-- `--short`: Short row. Headings optional.
+- `--short`: Short row and the "Short mode" rules above. Headings optional.
 - `--detailed`: Detailed row; may keep one example or cause chain per section.
 - `--cornell`: left cue column (keywords/questions) | right notes, then `Summary:` of 2-3 sentences. Notes follow the Classic row.
 - `--questions`: after the notes, `## Self-Test` with 5 Q -> short A pairs drawn only from the notes.
