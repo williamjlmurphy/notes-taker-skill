@@ -18,7 +18,7 @@ Watch the source, then write notes in the user's own condensed style (below). Th
 | Flag | Effect |
 |---|---|
 | `--classic` | Default: one short sentence per point, 12-18 lines |
-| `--short` | Super-condensed: keywords only, similar items merged, 4-8 lines |
+| `--short` | Ultra-compact: keywords only, similar items merged, 4-8 lines |
 | `--super` | Super condensed: tight Roman-numeral outline, key facts only, abbreviated, ~15-22 lines |
 | `--detailed` | Up to ~30 short sentences; one example per section |
 | `--cornell` | Cornell layout: cue column (questions/keywords) \| notes, then a 2-3 sentence summary |
@@ -36,7 +36,7 @@ As the very first action after `/notes-taker` is invoked, call AskUserQuestion w
 
 **Q1 - header "Note style", single-select: "What style of notes do you want?"**
 1. `Classic (Recommended)` - one short sentence per point, 12-18 lines, 3-5 headings.
-2. `Short` - super-condensed keywords, similar items merged onto shared lines, 4-8 lines (`--short`).
+2. `Short` - ultra-compact keywords, similar items merged onto shared lines, 4-8 lines (`--short`).
 3. `Super condensed` - tightest outline: key facts, numbers and terms only, abbreviated, ~15-22 lines (`--super`).
 4. `Detailed` - up to ~30 short sentences, one example per section (`--detailed`).
 ("Other" lets the user type `cornell` for the Cornell layout (`--cornell`) or anything else.)
@@ -100,7 +100,7 @@ This style is inspired by the user's handwritten notes, but it is a guide to den
 | Style | Each point is | Max words | Total lines |
 |---|---|---|---|
 | **Classic** (default) | **ONE short sentence. Never more than one.** | 12 | 12-18 |
-| **Short** | **Super-condensed**: keywords only, related items merged onto one line | ~12 (packed) | 4-8 |
+| **Short** | **Ultra-compact**: keywords only, related items merged onto one line | ~12 (packed) | 4-8 |
 | **Super condensed** | Compressed clause; semicolons and abbreviations allowed | ~15 | 15-22 |
 | **Detailed** | One short sentence | 15 | up to 30 |
 
@@ -158,7 +158,7 @@ Manors were self-sufficient, so trade was rare.
 They got protection in return.
 ```
 
-Short - super-condensed, similar items merged:
+Short - ultra-compact, similar items merged:
 
 ```
 # Feudalism
