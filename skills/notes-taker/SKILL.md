@@ -17,8 +17,8 @@ Watch the source, then write notes in the user's own condensed style (below). Th
 
 | Flag | Effect |
 |---|---|
-| `--short` | About half a page: only the 8-12 most important points |
-| `--detailed` | Up to ~2 pages; keep sub-points and examples |
+| `--short` | 6-8 lines: only the most important points |
+| `--detailed` | Up to ~35 lines; one example or cause chain per section |
 | `--cornell` | Cornell layout: cue column (questions/keywords) \| notes, then a 2-3 sentence summary |
 | `--questions` | Append 5 self-test questions with short answers |
 | `--outline` | Strict nested outline (I., A., 1.) instead of free headings |
@@ -33,9 +33,9 @@ Anything else the user types is a focus instruction ("focus on causes of WWI", "
 As the very first action after `/notes-taker` is invoked, call AskUserQuestion with these two questions in one call. Skip a question only if its answer is already given by a flag in the user's message (e.g. `--cornell` answers Q1).
 
 **Q1 - header "Note style", single-select: "What style of notes do you want?"**
-1. `Classic (Recommended)` - condensed study notes in the spirit of your handwritten pages: clear headings, terse fragments, key terms defined, ~1 page. Adapts to the content rather than copying a template.
-2. `Short` - about half a page, only the 8-12 most important points (`--short`).
-3. `Detailed` - up to ~2 pages with sub-points and examples (`--detailed`).
+1. `Classic (Recommended)` - very short and quick to write: 12-18 lines, 3-5 headings, 3-8 word definitions. Adapts to the content.
+2. `Short` - 6-8 lines, only the most important points (`--short`).
+3. `Detailed` - up to ~35 lines, one example or cause chain per section (`--detailed`).
 4. `Cornell` - cue column | notes, plus a 2-3 sentence summary (`--cornell`). ("Other" lets the user type e.g. outline.)
 
 **Q2 - header "Extras", multi-select: "Anything extra?"**
@@ -92,18 +92,26 @@ If the evidence is thin (no captions, failed transcription, no speech), say exac
 
 This style is inspired by the user's handwritten notes, but it is a guide to density and clarity, **not a template to copy**. Do whatever is most important and efficient for this particular source. Vary the structure to fit the content.
 
-**Compression is the goal.** Roughly one page (~20-30 lines) per 10-20 minutes of source. Keep only what is important and testable; cut anecdotes, filler, sponsor reads, repetition, and anything the speaker says three times. Simple words a student can re-read at a glance.
+**Brevity is the whole point. Notes must be quick to write by hand and quick to reread.** Hard limits for Classic:
+- **Total: 12-18 lines** for a 10-20 minute source (about half a page of handwriting). Never more than 20. Scale down for shorter sources.
+- **3-5 headings**, each with **2-4 lines** under it.
+- **Every line is 10 words or fewer.** If it is longer, cut it or split it. No full sentences, no run-ons, no semicolon chains.
+- **Every definition is 3-8 words**: the core idea only (`Meritocracy - jobs go to most qualified`). One definition per term; no examples or history inside it.
+- Include a term only if a student would be tested on it. When unsure, leave it out.
+- Skip: examples, anecdotes, background, sponsor reads, repetition, minor names, anything the speaker says more than once, and anything that merely elaborates a point already noted.
+- Plain, simple words a student can write fast. Prefer short forms ("gov.", "w/") where obvious.
+- Before output, do a cut pass: delete the weakest third of lines, then check each remaining line against the 10-word and 8-word limits.
 
 **Layout**
 - **Title line:** `# Topic`. Add a date range or context in parentheses **only if the source itself states one**; never infer or invent dates.
-- **Section headings** are short noun phrases, the main concept names: `## Feudal System`, `## Neo-Confucianism`. 3-6 sections per page.
+- **Section headings** are 1-3 words, the main concept names: `## Feudal System`. 3-5 per page.
 - Under each heading: terse **fragment lines**, not sentences. Drop articles and filler verbs ("Centralized bureaucracy led by an emperor", "Self-sufficient, so no need for trade").
-- **Term - definition** pattern for key vocabulary: `Meritocracy: Gov. jobs go to most qualified`, `Encomienda - King granted land to Conquistador; slaves worked the land`. Bold the term.
-- **Indent** sub-points one level under the line they explain. Max 2 levels deep.
+- **Term - definition** pattern for key vocabulary, 3-8 words: `**Meritocracy** - jobs go to most qualified`, `**Serfdom** - peasants bound to land`. Bold the term.
+- **Indent** a sub-point one level only when it is essential. Never deeper.
 - **Numbers, names and dates:** when the source gives an important one, keep it exactly. Do not add dates, years, or figures the source does not state, and do not force them into notes for content that has none.
 - **Symbols are optional.** Use an arrow (`->`) or similar only where it genuinely makes a cause/result or relationship quicker to read; otherwise use plain words. Never sprinkle symbols for style. Plain fragments are the default.
 - Short parallel items can share a line when that reads faster; otherwise one per line.
-- **Diagrams only when they beat words.** Add one only if the source shows (or clearly depends on) a structure that is faster to grasp visually, and pick the form that fits: small table for comparisons, numbered steps for processes, indented tree for hierarchies, simple flow line for cause chains. Most notes need none. Do not default to any one shape (e.g. a pyramid). If part of a source diagram is unclear, mark it `?` rather than guessing.
+- **Diagrams only when they beat words, and keep them tiny (max ~5 short lines).** Add one only if the source shows (or clearly depends on) a structure that is faster to grasp visually, and pick the form that fits: small table for comparisons, numbered steps for processes, indented tree for hierarchies, simple flow line for cause chains. Most notes need none. Do not default to any one shape (e.g. a pyramid). If part of a source diagram is unclear, mark it `?` rather than guessing.
 - Do not add a preamble, intro paragraph, or closing summary unless `--cornell` is set. Output the notes themselves.
 
 **Example of the target density** (illustrative only; structure, symbols and diagrams should vary with the source):
@@ -125,8 +133,8 @@ Some free peasants, but they rarely left the manor
 ```
 
 **Flag behavior**
-- `--short`: 8-12 lines total, headings optional.
-- `--detailed`: ~2 pages, keep supporting examples and cause chains.
+- `--short`: 6-8 lines total, headings optional.
+- `--detailed`: up to ~35 lines; may keep one example or cause chain per section. The 10-word line limit still applies.
 - `--cornell`: left cue column (keywords/questions) | right notes, then `Summary:` of 2-3 sentences.
 - `--questions`: after the notes, `## Self-Test` with 5 Q -> short A pairs drawn only from the notes.
 - `--outline`: I./A./1. numbering; still fragments, still terse.
